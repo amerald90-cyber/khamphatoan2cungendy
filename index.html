@@ -3921,13 +3921,23 @@
     }
     function openContextualLab() {
       if (typeof window.openMathDiscoveryLab === 'function') {
-        const topicToRoom = {
-          1: 'room01', 2: 'room02', 3: 'room07', 4: 'room03', 5: 'room06',
-          6: 'room09', 7: 'room03', 8: 'room04', 9: 'room06', 10: 'room01',
-          11: 'room07', 12: 'room03', 13: 'room08', 14: 'room08', 15: 'room08'
-        };
-        const r = topicToRoom[state.currentTopicId];
-        if (r) { window.openMathDiscoveryLab(r); return; }
+        if (state.currentGrade === 1) {
+          const g1Map = { 1: 'room01', 2: 'room06', 3: 'room01', 4: 'room06', 5: 'room01', 6: 'room01', 7: 'room07', 8: 'room03', 9: 'room09', 10: 'room01' };
+          const r1 = g1Map[state.currentTopicId] || 'room06';
+          window.openMathDiscoveryLab(r1); return;
+        } else if (state.currentGrade === 3) {
+          const g3Map = { 1: 'room01', 2: 'room04', 3: 'room06', 4: 'room04', 5: 'room07', 6: 'room04', 7: 'room03', 8: 'room01', 9: 'room05', 10: 'room03', 11: 'room01', 12: 'room03', 13: 'room09', 14: 'room04', 15: 'room08', 16: 'room01' };
+          const r3 = g3Map[state.currentTopicId] || 'room06';
+          window.openMathDiscoveryLab(r3); return;
+        } else {
+          const topicToRoom = {
+            1: 'room01', 2: 'room02', 3: 'room07', 4: 'room03', 5: 'room06',
+            6: 'room09', 7: 'room03', 8: 'room04', 9: 'room06', 10: 'room01',
+            11: 'room07', 12: 'room03', 13: 'room08', 14: 'room08', 15: 'room08'
+          };
+          const r = topicToRoom[state.currentTopicId];
+          if (r) { window.openMathDiscoveryLab(r); return; }
+        }
       }
       const t = TOPIC_DATA.find(x => x.id === state.currentTopicId);
       openMathLab(t ? t.sim : 'sim-b10');
