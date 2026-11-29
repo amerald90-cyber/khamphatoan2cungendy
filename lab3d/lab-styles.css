@@ -425,3 +425,26 @@
   .mdl-bottom-bar { flex-direction: column; gap: 4px; padding: 8px 14px; text-align: center; }
   .mdl-live-formula { font-size: 1.2rem; }
 }
+
+/* ROOM 06: TIKTOK-STYLE PASTEL & 3D GEOMETRY MORPHING ENHANCEMENTS */
+.r6-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1.5px solid transparent;
+}
+.r6-tag-pill:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+.r6-tag-pill.active {
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+  border-color: #38BDF8;
+}
+
