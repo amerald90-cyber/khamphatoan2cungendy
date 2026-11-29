@@ -114,7 +114,7 @@ const THEMES = {
 export const Room06Geometry = {
   id: 'room06',
   mount(engine, ctx) {
-    engine.setCameraPreset([4.2, 4.4, 6.8], [0, 1.2, 0]);
+    engine.setCameraPreset([3.2, 5.0, 7.2], [0, 1.8, 0]);
 
     const state = {
       // 'net': Lớp 2-3 Khám phá Mặt-Cạnh-Đỉnh & Khai triển 3D | 'object': Lớp 1 Đồ vật biến thành khối | 'all_shapes': Bảo tàng 9 hình
@@ -158,7 +158,7 @@ export const Room06Geometry = {
         new THREE.CylinderGeometry(3.6, 4.0, 0.35, 40),
         new THREE.MeshStandardMaterial({ color: th.ped, roughness: 0.4, metalness: 0.15 })
       );
-      ped.position.y = 0.17;
+      ped.position.y = 0.85;
       ped.receiveShadow = true;
       engine.roomGroup.add(ped);
 
@@ -168,7 +168,7 @@ export const Room06Geometry = {
         new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.6 })
       );
       ring.rotation.x = -Math.PI / 2;
-      ring.position.y = 0.36;
+      ring.position.y = 1.04;
       engine.roomGroup.add(ring);
     };
 
@@ -177,7 +177,7 @@ export const Room06Geometry = {
     // =========================================================================
     const buildHingedNet = (type, isWf) => {
       const root = new THREE.Group();
-      root.position.y = 0.42;
+      root.position.y = 1.10;
 
       // Màu sắc 6 mặt trực quan (Dễ phân biệt mặt đáy, mặt bên, mặt trên)
       const colors = [
@@ -277,8 +277,8 @@ export const Room06Geometry = {
     const buildEdgesAndVertices = (L, H, W) => {
       edgeLinesGroup = new THREE.Group();
       vertexSpheresGroup = new THREE.Group();
-      edgeLinesGroup.position.y = 0.42;
-      vertexSpheresGroup.position.y = 0.42;
+      edgeLinesGroup.position.y = 1.10;
+      vertexSpheresGroup.position.y = 1.10;
 
       const rCyl = 0.045; // Bán kính ống cạnh
       const rSph = 0.11;  // Bán kính quả cầu đỉnh
@@ -350,7 +350,7 @@ export const Room06Geometry = {
     // =========================================================================
     const buildRealistic3DObject = (objId) => {
       const g = new THREE.Group();
-      g.position.y = 1.4;
+      g.position.y = 2.1;
 
       if (objId === 'speaker') {
         // --- CHIẾC LOA THÙNG (HỘP CHỮ NHẬT) ---
@@ -589,7 +589,7 @@ export const Room06Geometry = {
     // Tạo khối hình học bao bọc (Ghost mesh) cho hiệu ứng biến hình
     const buildGhostGeometricSolid = (targetShape) => {
       const g = new THREE.Group();
-      g.position.y = 1.4;
+      g.position.y = 2.1;
 
       let geom;
       if (targetShape === 'cube') {
@@ -828,15 +828,15 @@ export const Room06Geometry = {
 
       // Cập nhật công thức và ghi chú đáy màn hình
       if (state.subMode === 'object') {
-        ctx.setFormula(isEn ? `Object: ${curObj.nameEn} ➔ Shape: ${SHAPES_INFO[curObj.targetShape].en}` : `Đồ vật: ${curObj.nameVi} ➔ Hình khối: ${SHAPES_INFO[curObj.targetShape].vi}`);
+        ctx.setFormula(isEn ? `Object: ${curObj.nameEn} ➔ ${SHAPES_INFO[curObj.targetShape].en}` : `Đồ vật: ${curObj.nameVi} ➔ ${SHAPES_INFO[curObj.targetShape].vi}`);
         ctx.setBottomNote(isEn ? curObj.solEn : curObj.solVi);
       } else {
         ctx.setFormula(isEn
-          ? `${shapeInfo.en}: 6 Faces • 12 Edges (4+4+4) • 8 Vertices (4+4)`
-          : `${shapeInfo.vi}: 6 Mặt • 12 Cạnh (4+4+4) • 8 Đỉnh (4+4)`);
+          ? `${shapeInfo.en}: 6 Faces • 12 Edges • 8 Vertices`
+          : `${shapeInfo.vi}: 6 Mặt • 12 Cạnh • 8 Đỉnh`);
         ctx.setBottomNote(isEn
-          ? `Interactive 3D Net Unfolding & Face-Edge-Vertex Inspector. Drag to rotate 360°!`
-          : `Mô phỏng Trải phẳng Khai triển 3D & Đếm Mặt - Cạnh - Đỉnh. Kéo chuột để xoay 360°!`);
+          ? `Interactive 3D Net Unfolding & Inspector`
+          : `Trải phẳng Khai triển 3D • Xoay 360°`);
       }
 
       // HUD TRÁI (LEFT PANEL): ĐIỀU KHIỂN CHÍNH
