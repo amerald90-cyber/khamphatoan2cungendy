@@ -50,7 +50,7 @@ const ROOMS_META = [
   },
   {
     id: 'room06', num: '06', live: true, icon: '🧊', color: 'linear-gradient(135deg,#EC4899,#BE185D)',
-    titleVi: 'Khối Lập Phương, Hộp Chữ Nhật & Bảo Tàng 3D', titleEn: '3D Solids & Geometry Museum',
+    titleVi: 'Khối Lập Phương & Hộp Chữ Nhật', titleEn: 'Cube & Cuboid 3D',
     descVi: 'Khám phá Đồ vật thực tế biến thành hình khối (Chiếc loa, Bể cá, Hộp quà, Xúc xắc...), trải phẳng Khai triển 3D & khảo sát Mặt - Cạnh (4+4+4=12) - Đỉnh (4+4=8)!',
     descEn: 'Real-world objects morphing into 3D solids (speaker, aquarium, dice...), 3D net unfolding & Face-Edge-Vertex inspector!',
     tags: ['Khai triển 3D', 'Biến hình khối', 'Mặt-Cạnh-Đỉnh'], module: Room06Geometry
@@ -133,10 +133,11 @@ class MathDiscoveryLabShell {
         <button class="mdl-btn mdl-hud-toggle mdl-hidden" id="mdl-btn-show-hud">🎛️ Mở điều khiển</button>
         <div class="mdl-hud-left" id="mdl-hud-left"></div>
         <div class="mdl-hud-right" id="mdl-hud-right"></div>
-        <div class="mdl-bottom-bar">
+        <div class="mdl-bottom-bar" id="mdl-bottom-bar">
           <div class="mdl-live-formula" id="mdl-live-formula">3D Ready</div>
           <div class="mdl-live-note" id="mdl-live-note"></div>
-          <button class="mdl-btn" id="mdl-btn-collapse-hud" style="padding:4px 10px;font-size:0.82rem;">👁️ 100% 3D</button>
+          <button class="mdl-btn" id="mdl-btn-collapse-hud" style="padding:3px 9px;font-size:0.8rem;border-radius:12px;">👁️ 100% 3D</button>
+          <button class="mdl-btn" id="mdl-btn-close-bottom" style="padding:2px 7px;font-size:0.75rem;border-radius:10px;opacity:0.75;" title="Ẩn thanh">✖</button>
         </div>
       </div>
     `;
@@ -167,6 +168,13 @@ class MathDiscoveryLabShell {
     };
     document.getElementById('mdl-btn-collapse-hud').onclick = () => this.toggleFull3D();
     document.getElementById('mdl-btn-show-hud').onclick = () => this.toggleFull3D();
+    const bClose = document.getElementById('mdl-btn-close-bottom');
+    if (bClose) {
+      bClose.onclick = () => {
+        const bar = document.getElementById('mdl-bottom-bar');
+        if (bar) bar.classList.add('mdl-hidden');
+      };
+    }
     document.getElementById('mdl-btn-fullscreen').onclick = () => this.toggleFullscreen();
     document.addEventListener('fullscreenchange', () => {
       const isFs = !!document.fullscreenElement;
@@ -189,10 +197,14 @@ class MathDiscoveryLabShell {
     this.hudCollapsed = !this.hudCollapsed;
     this.leftHud.classList.toggle('collapsed', this.hudCollapsed);
     document.getElementById('mdl-btn-show-hud').classList.toggle('mdl-hidden', !this.hudCollapsed);
+    const bBar = document.getElementById('mdl-bottom-bar');
     if (this.hudCollapsed) {
       this.rightHud.classList.add('mdl-hidden');
       this.show2D = false;
       document.getElementById('mdl-btn-2d').classList.remove('active');
+      if (bBar) bBar.classList.add('mdl-hidden');
+    } else {
+      if (bBar) bBar.classList.remove('mdl-hidden');
     }
   }
 
@@ -286,6 +298,8 @@ class MathDiscoveryLabShell {
     this.hubView.classList.add('mdl-hidden');
     this.stageView.classList.remove('mdl-hidden');
     this.setStageButtonsVisible(true);
+    const bBar = document.getElementById('mdl-bottom-bar');
+    if (bBar) bBar.classList.remove('mdl-hidden');
 
     if (!this.engine) {
       this.engine = new Lab3DEngine(this.canvasHost);
