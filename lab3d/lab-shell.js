@@ -50,10 +50,10 @@ const ROOMS_META = [
   },
   {
     id: 'room06', num: '06', live: true, icon: '🧊', color: 'linear-gradient(135deg,#EC4899,#BE185D)',
-    titleVi: 'Bảo tàng Hình học 3D', titleEn: '3D Geometry Museum',
-    descVi: 'Đầy đủ 9 hình học 2D/3D, xoay 360°, đếm mặt–cạnh–đỉnh và mở/đóng hình khai triển 3D trực tiếp!',
-    descEn: 'All 9 geometric shapes, 360° orbit, faces/edges/vertices inspector, and live unfolding 3D Cube Net!',
-    tags: ['9 hình học', 'Khai triển 3D', 'Khung xương'], module: Room06Geometry
+    titleVi: 'Khối Lập Phương, Hộp Chữ Nhật & Bảo Tàng 3D', titleEn: '3D Solids & Geometry Museum',
+    descVi: 'Khám phá Đồ vật thực tế biến thành hình khối (Chiếc loa, Bể cá, Hộp quà, Xúc xắc...), trải phẳng Khai triển 3D & khảo sát Mặt - Cạnh (4+4+4=12) - Đỉnh (4+4=8)!',
+    descEn: 'Real-world objects morphing into 3D solids (speaker, aquarium, dice...), 3D net unfolding & Face-Edge-Vertex inspector!',
+    tags: ['Khai triển 3D', 'Biến hình khối', 'Mặt-Cạnh-Đỉnh'], module: Room06Geometry
   },
   {
     id: 'room07', num: '07', live: true, icon: '⚖️', color: 'linear-gradient(135deg,#F59E0B,#B45309)',
